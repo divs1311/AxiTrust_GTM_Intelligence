@@ -1,0 +1,976 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AxiTrust GTM Intelligence System — Pre-Work | Divyanshu</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
+<style>
+:root {
+  --bg:        #060b18;
+  --bg-card:   #0c1425;
+  --bg-card2:  #101a2e;
+  --border:    rgba(28,46,76,0.9);
+  --ba:        rgba(0,224,184,0.28);
+  --accent:    #00e0b8;
+  --adim:      rgba(0,224,184,0.1);
+  --aglow:     rgba(0,224,184,0.35);
+  --orange:    #ff5c36;
+  --odim:      rgba(255,92,54,0.1);
+  --yellow:    #f5c842;
+  --ydim:      rgba(245,200,66,0.1);
+  --t:         #dce8f5;
+  --t2:        #7d96b4;
+  --t3:        #3d5169;
+  --fd:        'Bricolage Grotesque', sans-serif;
+  --fm:        'IBM Plex Mono', monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--t);font-family:var(--fd);min-height:100vh;overflow-x:hidden;}
+body::before{content:'';position:fixed;inset:0;background-image:linear-gradient(rgba(0,224,184,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(0,224,184,.025) 1px,transparent 1px);background-size:48px 48px;pointer-events:none;z-index:0;}
+.wrap{position:relative;z-index:1;max-width:1300px;margin:0 auto;padding:0 28px;}
+
+/* HEADER */
+header{border-bottom:1px solid var(--border);padding:16px 0;background:rgba(6,11,24,.96);position:sticky;top:0;z-index:100;backdrop-filter:blur(14px);}
+.h-inner{display:flex;align-items:center;justify-content:space-between;}
+.logo{display:flex;align-items:center;gap:12px;}
+.logo-mark{width:34px;height:34px;background:var(--accent);border-radius:7px;display:flex;align-items:center;justify-content:center;font-family:var(--fm);font-weight:600;font-size:13px;color:var(--bg);letter-spacing:-.5px;}
+.logo-text{font-size:15px;font-weight:700;letter-spacing:-.3px;}
+.logo-sub{font-family:var(--fm);font-size:10px;color:var(--t2);letter-spacing:.5px;margin-top:2px;}
+.hbadges{display:flex;gap:10px;}
+.badge{font-family:var(--fm);font-size:10px;padding:4px 10px;border-radius:4px;letter-spacing:.7px;text-transform:uppercase;font-weight:500;}
+.ba{background:var(--adim);color:var(--accent);border:1px solid var(--ba);}
+.bo{background:var(--odim);color:var(--orange);border:1px solid rgba(255,92,54,.3);}
+
+/* HERO */
+.hero{padding:44px 0 32px;border-bottom:1px solid var(--border);}
+.hero-tag{font-family:var(--fm);font-size:11px;color:var(--accent);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:14px;display:flex;align-items:center;gap:8px;}
+.hero-tag::before{content:'';width:18px;height:1px;background:var(--accent);}
+h1{font-size:clamp(26px,3.8vw,46px);font-weight:800;letter-spacing:-1.5px;line-height:1.08;margin-bottom:10px;}
+h1 span{color:var(--accent);}
+.hero-sub{font-size:15px;color:var(--t2);max-width:620px;line-height:1.65;margin-bottom:26px;}
+.hero-stats{display:flex;gap:36px;flex-wrap:wrap;}
+.stat .sv{font-family:var(--fm);font-size:24px;font-weight:600;color:var(--accent);letter-spacing:-.5px;}
+.stat .sl{font-size:12px;color:var(--t2);margin-top:3px;}
+
+/* RE-ENGINEERED STRUCTURAL TABS TRACK */
+.tabs-control-wrapper {
+  margin: 32px 0 12px;
+}
+.tabs-instruction {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+  padding: 0 4px;
+}
+.tabs-title-label {
+  font-family: var(--fm);
+  font-size: 11px;
+  color: var(--t3);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  font-weight: 600;
+}
+.tabs-prompt-badge {
+  animation: pulseGlow 2.5s infinite ease-in-out;
+  font-weight: 600;
+}
+@keyframes pulseGlow {
+  0%, 100% { opacity: 0.85; transform: scale(1); }
+  50% { opacity: 1; border-color: var(--ba); box-shadow: 0 0 14px var(--aglow); transform: scale(1.01); }
+}
+.tabs {
+  display: flex;
+  gap: 8px;
+  padding: 8px;
+  background: rgba(12, 20, 37, 0.6);
+  border: 1px solid rgba(28, 46, 76, 0.8);
+  border-radius: 12px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  box-shadow: inset 0 2px 8px rgba(0,0,0,0.5);
+}
+.tabs::-webkit-scrollbar{display:none;}
+.tb {
+  font-family: var(--fd);
+  font-size: 13px;
+  font-weight: 600;
+  padding: 10px 22px;
+  border-radius: 8px;
+  border: 1px solid rgba(28, 46, 76, 0.4);
+  background: rgba(6, 11, 24, 0.5);
+  color: var(--t2);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.tb .tn {
+  font-family: var(--fm);
+  font-size: 10px;
+  color: var(--accent);
+  opacity: 0.6;
+  background: rgba(0, 224, 184, 0.08);
+  padding: 2px 6px;
+  border-radius: 4px;
+  transition: all 0.2s;
+}
+.tb:hover {
+  background: var(--bg-card);
+  color: var(--t);
+  border-color: rgba(0, 224, 184, 0.3);
+  transform: translateY(-1px);
+}
+.tb.active {
+  background: var(--adim);
+  color: var(--accent);
+  border-color: var(--accent);
+  box-shadow: 0 0 14px var(--aglow);
+}
+.tb.active .tn {
+  opacity: 1;
+  background: var(--accent);
+  color: var(--bg);
+  font-weight: 700;
+}
+
+/* CONTENT */
+.tc{display:none;padding:34px 0;}
+.tc.active{display:block;animation:fadeUp .3s ease;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+
+/* SECTIONS */
+.sh{margin-bottom:26px;}
+.sh h2{font-size:21px;font-weight:700;letter-spacing:-.5px;margin-bottom:5px;}
+.sh p{font-size:14px;color:var(--t2);max-width:600px;line-height:1.55;}
+
+/* CARDS */
+.card{background:var(--bg-card);border:1px solid var(--border);border-radius:12px;padding:22px;}
+.card-a{border-color:var(--ba);background:linear-gradient(135deg,var(--bg-card),rgba(0,224,184,.04));}
+
+/* GRID */
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:20px;}
+.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:18px;}
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;}
+.g22{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+
+/* TABLES */
+.tw{overflow-x:auto;}
+table{width:100%;border-collapse:collapse;font-size:13px;}
+th{font-family:var(--fm);font-size:10px;letter-spacing:.8px;text-transform:uppercase;color:var(--t3);padding:11px 15px;text-align:left;border-bottom:1px solid var(--border);white-space:nowrap;}
+td{padding:11px 15px;border-bottom:1px solid rgba(28,46,76,.4);color:var(--t2);vertical-align:middle;}
+tr:hover td{background:rgba(255,255,255,.015);}
+.cn{font-weight:600;color:var(--t);font-size:13px;}
+
+/* TIER BADGES */
+.tbadge{font-family:var(--fm);font-size:10px;padding:3px 8px;border-radius:4px;font-weight:600;}
+.t1{background:rgba(0,224,184,.14);color:var(--accent);}
+.t2c{background:rgba(245,200,66,.14);color:var(--yellow);}
+.t3{background:rgba(107,126,160,.14);color:var(--t2);}
+
+/* SCORE BARS */
+.sb-wrap{display:flex;align-items:center;gap:8px;}
+.sb{width:60px;height:4px;background:rgba(255,255,255,.08);border-radius:2px;overflow:hidden;}
+.sf{height:100%;border-radius:2px;background:var(--accent);}
+.sn{font-family:var(--fm);font-size:12px;color:var(--accent);min-width:24px;}
+
+/* FILTERS */
+.fbar{display:flex;gap:7px;margin-bottom:14px;flex-wrap:wrap;align-items:center;}
+.flabel{font-family:var(--fm);font-size:11px;color:var(--t3);letter-spacing:.5px;}
+.fbtn{font-family:var(--fm);font-size:11px;padding:5px 12px;border-radius:4px;border:1px solid var(--border);background:transparent;color:var(--t2);cursor:pointer;transition:all .15s;}
+.fbtn:hover{border-color:var(--t3);color:var(--t);}
+.fbtn.active{background:var(--adim);color:var(--accent);border-color:var(--ba);}
+
+/* ICP CARDS */
+.icp-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin-bottom:22px;}
+.icp-card{background:var(--bg-card);border:1px solid var(--border);border-radius:12px;padding:18px;cursor:pointer;transition:all .2s;}
+.icp-card:hover,.icp-card.sel{border-color:var(--ba);background:rgba(0,224,184,.07);}
+.icp-card.sel{box-shadow:0 0 0 1px var(--accent);}
+.icp-name{font-size:14px;font-weight:700;margin-bottom:3px;}
+.icp-sub{font-family:var(--fm);font-size:10px;color:var(--t3);letter-spacing:.5px;margin-bottom:13px;}
+.isr{display:flex;justify-content:space-between;align-items:center;margin-bottom:7px;}
+.isl{font-size:11px;color:var(--t2);}
+.ist{width:78px;height:4px;background:rgba(255,255,255,.07);border-radius:2px;overflow:hidden;}
+.istf{height:100%;border-radius:2px;}
+.fa{background:var(--accent);}
+.fo{background:var(--orange);}
+.fy{background:var(--yellow);}
+.icp-comp{margin-top:12px;padding-top:11px;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;}
+.icl{font-family:var(--fm);font-size:10px;color:var(--t3);letter-spacing:.5px;}
+.ics{font-family:var(--fm);font-size:18px;font-weight:700;color:var(--accent);}
+
+/* VALUE PROPS */
+.vp-grid{display:grid;grid-template-columns:1fr 1fr;gap:15px;}
+.vpc{background:var(--bg-card);border:1px solid var(--border);border-radius:12px;padding:20px;}
+.vps{font-family:var(--fm);font-size:10px;color:var(--accent);letter-spacing:1px;text-transform:uppercase;margin-bottom:9px;}
+.vph{font-size:15px;font-weight:700;line-height:1.4;margin-bottom:9px;}
+.vpm{font-family:var(--fm);font-size:12px;color:var(--t2);line-height:1.75;}
+.vpm span{color:var(--accent);font-weight:600;}
+
+/* CADENCE */
+.cad-track{display:flex;gap:0;margin:18px 0;position:relative;}
+.cad-track::before{content:'';position:absolute;top:27px;left:28px;right:28px;height:2px;background:var(--border);z-index:0;}
+.cad-step{flex:1;display:flex;flex-direction:column;align-items:center;gap:10px;position:relative;z-index:1;}
+.cad-dot{width:54px;height:54px;border-radius:50%;background:var(--bg-card);border:2px solid var(--border);display:flex;align-items:center;justify-content:center;font-family:var(--fm);font-size:11px;font-weight:600;color:var(--t2);}
+.cad-step.on .cad-dot{background:var(--adim);border-color:var(--accent);color:var(--accent);box-shadow:0 0 18px var(--aglow);}
+.cad-title{font-size:13px;font-weight:600;text-align:center;}
+.cad-desc{font-size:11px;color:var(--t2);text-align:center;line-height:1.4;max-width:115px;}
+.cad-day{font-family:var(--fm);font-size:10px;color:var(--t3);}
+
+/* CHANNELS */
+.ch-grid{display:grid;grid-template-columns:1fr 1fr;gap:15px;}
+.chc{background:var(--bg-card);border:1px solid var(--border);border-radius:12px;padding:20px;transition:border-color .2s;}
+.chc:hover{border-color:rgba(0,224,184,.2);}
+.ch-icon{width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px;margin-bottom:13px;}
+.ch-title{font-size:14px;font-weight:700;margin-bottom:6px;}
+.ch-desc{font-size:12px;color:var(--t2);line-height:1.55;margin-bottom:11px;}
+.ch-kpi{font-family:var(--fm);font-size:11px;color:var(--accent);}
+
+/* SLIDERS */
+.sg{margin-bottom:18px;}
+.sl-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:7px;}
+.sl-name{font-size:13px;color:var(--t);}
+.sl-val{font-family:var(--fm);font-size:13px;color:var(--accent);font-weight:600;}
+input[type=range]{width:100%;appearance:none;height:4px;border-radius:2px;background:var(--border);outline:none;}
+input[type=range]::-webkit-slider-thumb{appearance:none;width:15px;height:15px;border-radius:50%;background:var(--accent);cursor:pointer;border:2px solid var(--bg);box-shadow:0 0 8px var(--aglow);}
+
+/* OUTPUT STATS */
+.out-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin-top:22px;}
+.ostat{background:var(--bg-card2);border:1px solid var(--border);border-radius:10px;padding:18px;text-align:center;}
+.ov{font-family:var(--fm);font-size:26px;font-weight:700;color:var(--accent);letter-spacing:-1px;display:block;margin-bottom:5px;}
+.ol{font-size:12px;color:var(--t2);line-height:1.35;}
+
+/* COMP TABLE */
+.ctable{width:100%;border-collapse:collapse;}
+.ctable th{font-family:var(--fm);font-size:10px;padding:10px 13px;text-align:center;color:var(--t3);letter-spacing:.7px;border-bottom:1px solid var(--border);}
+.ctable td{padding:11px 13px;text-align:center;border-bottom:1px solid rgba(28,46,76,.3);font-size:13px;}
+.check{color:var(--accent);}
+.partial{color:var(--yellow);}
+.cross{color:var(--t3);}
+.hlrow td{background:rgba(0,224,184,.05);}
+.hlrow td:first-child{color:var(--accent);font-weight:700;}
+
+/* INLINE STAT */
+.is{display:inline-flex;align-items:center;gap:5px;background:var(--adim);border:1px solid var(--ba);border-radius:5px;padding:4px 9px;font-family:var(--fm);font-size:11px;color:var(--accent);}
+
+/* UTIL */
+.mt4{margin-top:16px;} .mt6{margin-top:24px;} .mt8{margin-top:32px;}
+.mb4{margin-bottom:16px;} .mb6{margin-bottom:24px;}
+.div{height:1px;background:var(--border);margin:22px 0;}
+.mono{font-family:var(--fm);}
+.ta{color:var(--accent);}
+.t2c-text{color:var(--t2);}
+.tsm{font-size:12px;}
+.fw7{font-weight:700;}
+.flex{display:flex;} .gap4{gap:16px;} .aic{align-items:center;} .jb{justify-content:space-between;} .fw{flex-wrap:wrap;}
+
+/* WEDGE BULLETS */
+.wedge-item{display:flex;gap:12px;align-items:flex-start;margin-bottom:13px;}
+.wdot{width:6px;height:6px;background:var(--accent);border-radius:50%;flex-shrink:0;margin-top:6px;}
+
+/* TAILWINDS */
+.tw-icon{font-size:20px;margin-bottom:11px;}
+
+/* FOOTER */
+footer{border-top:1px solid var(--border);padding:22px 0;margin-top:44px;}
+.fi{display:flex;justify-content:space-between;align-items:center;}
+.ft{font-family:var(--fm);font-size:11px;color:var(--t3);}
+.ft span{color:var(--t2);}
+
+@media(max-width:900px){
+  .g2,.g3,.g4{grid-template-columns:1fr;}
+  .g22,.vp-grid,.ch-grid,.icp-grid{grid-template-columns:1fr 1fr;}
+  h1{font-size:26px;}
+  .cad-desc{display:none;}
+}
+@media(max-width:600px){
+  .g22,.vp-grid,.ch-grid,.icp-grid{grid-template-columns:1fr;}
+  .cad-track::before{display:none;}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="h-inner">
+      <div class="logo">
+        <div class="logo-mark">AX</div>
+        <div>
+          <div class="logo-text">AxiTrust GTM Intelligence System</div>
+          <div class="logo-sub">PRE-WORK · PROJECT 1: GTM STRATEGY & EXECUTION · PS-II 2026–27</div>
+        </div>
+      </div>
+      <div class="hbadges">
+        <span class="badge ba">Trust Infrastructure · B2B SaaS</span>
+        <span class="badge bo">Divyanshu · 2022B4A40816P</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <div class="hero">
+    <div class="hero-tag">GTM INTELLIGENCE SYSTEM v1.0</div>
+    <h1>India Trust Infrastructure<br><span>GTM Execution Engine</span></h1>
+    <p class="hero-sub">A full-stack go-to-market system for AxiTrust — covering market sizing, ICP scoring, a 35-company lead universe, competitive positioning, channel playbook, and a live pipeline simulator. Built as pre-work for Project 1: GTM Strategy & Execution.</p>
+    <div class="hero-stats">
+      <div class="stat"><div class="sv">₹4,800Cr</div><div class="sl">India KYC / Verification TAM (2027E)</div></div>
+      <div class="stat"><div class="sv">35</div><div class="sl">Scored enterprise prospects</div></div>
+      <div class="stat"><div class="sv">6</div><div class="sl">ICP segments mapped</div></div>
+      <div class="stat"><div class="sv">28%</div><div class="sl">Market CAGR (2024–2027)</div></div>
+    </div>
+  </div>
+
+  <div class="tabs-control-wrapper">
+    <div class="tabs-instruction">
+      <div class="tabs-title-label">🔍 SYSTEM EXECUTION MODULES</div>
+      <div class="is tabs-prompt-badge">💡 CLICK STAGES BELOW TO SWITCH SYSTEM ENGINES LIVE</div>
+    </div>
+    <div class="tabs">
+      <button class="tb active" onclick="switchTab('market',this)"><span class="tn">01</span> Market Intelligence</button>
+      <button class="tb" onclick="switchTab('icp',this)"><span class="tn">02</span> ICP Scoring</button>
+      <button class="tb" onclick="switchTab('leads',this)"><span class="tn">03</span> Lead Universe</button>
+      <button class="tb" onclick="switchTab('comp',this)"><span class="tn">04</span> Competitor Intel</button>
+      <button class="tb" onclick="switchTab('playbook',this)"><span class="tn">05</span> GTM Playbook</button>
+      <button class="tb" onclick="switchTab('pipe',this)"><span class="tn">06</span> Pipeline Simulator</button>
+    </div>
+  </div>
+
+  <div id="tab-market" class="tc active">
+    <div class="sh"><h2>India Trust Infrastructure — Market Map</h2><p>The Indian identity verification and fraud intelligence market is one of the fastest-growing B2B SaaS categories, driven by IRDAI's BIMA SUGAM mandate, RBI's Account Aggregator framework, and India's digital lending surge.</p></div>
+
+    <div class="g2" style="align-items:start;">
+      <div class="card">
+        <div style="font-size:13px;font-weight:600;margin-bottom:16px;">TAM / SAM / SOM Overview</div>
+        <div style="position:relative;height:280px;"><canvas id="tamChart"></canvas></div>
+      </div>
+      <div>
+        <div class="card mb4">
+          <div style="font-size:13px;font-weight:600;margin-bottom:14px;color:var(--t2);">VERTICAL BREAKDOWN — SAM (₹Cr)</div>
+          <div style="position:relative;height:215px;"><canvas id="vertChart"></canvas></div>
+        </div>
+        <div class="g22">
+          <div class="card card-a">
+            <div class="mono tsm" style="color:var(--t3);letter-spacing:.5px;margin-bottom:3px;">TOTAL ADDRESSABLE</div>
+            <div style="font-family:var(--fm);font-size:28px;color:var(--accent);letter-spacing:-1px;font-weight:700;">₹4,800Cr</div>
+            <div class="tsm t2c-text mt4">India KYC + Fraud + Doc Verify by 2027E at 28% CAGR</div>
+          </div>
+          <div class="card">
+            <div class="mono tsm" style="color:var(--t3);letter-spacing:.5px;margin-bottom:3px;">SERVICEABLE (BFSI)</div>
+            <div style="font-family:var(--fm);font-size:28px;color:var(--yellow);letter-spacing:-1px;font-weight:700;">₹1,440Cr</div>
+            <div class="tsm t2c-text mt4">Insurance + NBFC + Fintech vertical subset</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="div"></div>
+    <div class="sh"><h2>Structural Market Tailwinds</h2><p>Three overlapping regulatory and market mandates create a near-term pull for trust infrastructure across BFSI.</p></div>
+
+    <div class="g3">
+      <div class="card">
+        <div class="tw-icon">🏛️</div>
+        <div style="font-weight:700;font-size:14px;margin-bottom:8px;">IRDAI BIMA SUGAM</div>
+        <div class="tsm t2c-text" style="line-height:1.65;">Insurance sector's unified digital portal mandates real-time KYC at agent onboarding and policy issuance. 78 IRDAI-regulated insurers need compliant verification APIs — hard deadline, non-negotiable.</div>
+        <div class="is mt4">78 insurers in scope</div>
+      </div>
+      <div class="card">
+        <div class="tw-icon">📊</div>
+        <div style="font-weight:700;font-size:14px;margin-bottom:8px;">RBI Account Aggregator</div>
+        <div class="tsm t2c-text" style="line-height:1.65;">AA framework enables real-time financial data sharing, increasing demand for identity verification and consent-based data validation at NBFCs, lending fintechs, and co-lending platforms.</div>
+        <div class="is mt4">9,500+ NBFCs in scope</div>
+      </div>
+      <div class="card">
+        <div class="tw-icon">🚀</div>
+        <div style="font-weight:700;font-size:14px;margin-bottom:8px;">Digital NBFC + Fintech Surge</div>
+        <div class="tsm t2c-text" style="line-height:1.65;">India's 2,100+ active fintechs are growing fast — digital lending disbursements grew 85% YoY in FY24. Every new borrower onboarded needs full KYC + fraud screening in real time.</div>
+        <div class="is mt4">2,100+ fintechs</div>
+      </div>
+    </div>
+
+    <div class="div"></div>
+    <div class="card card-a">
+      <div class="mono tsm" style="color:var(--t3);letter-spacing:.8px;margin-bottom:13px;">AXITRUST POSITIONING THESIS</div>
+      <div style="font-size:16px;font-weight:700;margin-bottom:10px;line-height:1.4;">AxiTrust is not a KYC API — it is a <span class="ta">vertical-specific trust operating system.</span></div>
+      <div class="tsm t2c-text" style="line-height:1.7;max-width:800px;">Competitors like Signzy and IDfy offer horizontal KYC APIs. AxiTrust's differentiation: a full trust stack (KYC + document authentication + real-time fraud scoring + compliance monitoring) deployed with vertical-specific logic — insurance fraud patterns, NBFC regulatory mappings, and fintech onboarding flows baked in out of the box. No custom configuration required. Integration time under 2 weeks via REST API.</div>
+    </div>
+  </div>
+
+  <div id="tab-icp" class="tc">
+    <div class="sh"><h2>Ideal Customer Profile — Segment Scoring</h2><p>Six customer segments scored across five dimensions. Click any card to view decision-maker map, ACV range, and sales cycle detail.</p></div>
+
+    <div class="icp-grid" id="icpGrid"></div>
+    <div class="card mt6" id="icpDetail" style="display:none;"><div id="icpDC"></div></div>
+
+    <div class="g2 mt6" style="align-items:start;">
+      <div class="card">
+        <div style="font-size:13px;font-weight:600;margin-bottom:15px;">ICP Composite Score — All Segments</div>
+        <div style="position:relative;height:260px;"><canvas id="icpBar"></canvas></div>
+      </div>
+      <div class="card">
+        <div style="font-size:13px;font-weight:600;margin-bottom:15px;">Radar Comparison — Top 3 Segments</div>
+        <div style="position:relative;height:260px;"><canvas id="icpRadar"></canvas></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="tab-leads" class="tc">
+    <div class="sh"><h2>Enterprise Lead Universe — 35 Prospects</h2><p>Qualified prospect list scored by ICP fit and digital maturity. Filter by segment or tier. Decision-maker and recommended entry points included for each.</p></div>
+
+    <div class="fbar">
+      <span class="flabel">SEG</span>
+      <button class="fbtn seg-btn active" data-seg="all" onclick="fSeg(this)">All</button>
+      <button class="fbtn seg-btn" data-seg="Insurance" onclick="fSeg(this)">Insurance</button>
+      <button class="fbtn seg-btn" data-seg="InsurTech" onclick="fSeg(this)">InsurTech</button>
+      <button class="fbtn seg-btn" data-seg="NBFC" onclick="fSeg(this)">NBFC</button>
+      <button class="fbtn seg-btn" data-seg="Fintech" onclick="fSeg(this)">Fintech</button>
+      <span class="flabel" style="margin-left:12px;">TIER</span>
+      <button class="fbtn tier-btn active" data-tier="all" onclick="fTier(this)">All</button>
+      <button class="fbtn tier-btn" data-tier="T1" onclick="fTier(this)">Tier 1</button>
+      <button class="fbtn tier-btn" data-tier="T2" onclick="fTier(this)">Tier 2</button>
+      <button class="fbtn tier-btn" data-tier="T3" onclick="fTier(this)">Tier 3</button>
+    </div>
+
+    <div class="card" style="padding:0;overflow:hidden;">
+      <div class="tw">
+        <table id="leadsTable">
+          <thead><tr>
+            <th>Company</th><th>Segment</th><th>Tier</th><th>ICP Fit</th><th>Digital Maturity</th>
+            <th>Est. ACV (₹L/yr)</th><th>Decision Maker</th><th>Entry Point</th>
+          </tr></thead>
+          <tbody id="leadsBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="flex gap4 fw mt6">
+      <span class="is" id="visCount">35 prospects shown</span>
+      <span class="is" style="color:var(--accent);">T1 · High priority</span>
+      <span class="is" style="color:var(--yellow);border-color:rgba(245,200,66,.3);background:rgba(245,200,66,.08);">T2 · Medium priority</span>
+      <span class="is" style="color:var(--t2);border-color:rgba(107,126,160,.3);background:rgba(107,126,160,.08);">T3 · Long-cycle / enterprise</span>
+    </div>
+  </div>
+
+  <div id="tab-comp" class="tc">
+    <div class="sh"><h2>Competitive Landscape — Trust Infrastructure India</h2><p>Positioning analysis of 7 direct and adjacent competitors across API maturity, vertical depth, and estimated funding scale.</p></div>
+
+    <div class="g2" style="align-items:start;">
+      <div class="card">
+        <div style="font-size:13px;font-weight:600;margin-bottom:14px;">Positioning Map — API Maturity vs. Vertical Depth</div>
+        <div style="position:relative;height:310px;"><canvas id="compBubble"></canvas></div>
+        <div class="tsm t2c-text mt4" style="line-height:1.55;">Bubble size = relative funding raised. AxiTrust's opportunity: occupy the high-API + high-vertical quadrant currently unoccupied.</div>
+      </div>
+      <div class="card">
+        <div style="font-size:13px;font-weight:600;margin-bottom:16px;">AxiTrust's Differentiated Wedge</div>
+        <div class="wedge-item"><div class="wdot"></div><div class="tsm" style="line-height:1.55;"><span class="ta fw7">Full Trust Stack, Not Just KYC.</span> <span class="t2c-text">Combines document authentication, fraud scoring, and compliance monitoring in one platform. Competitors are point solutions.</span></div></div>
+        <div class="wedge-item"><div class="wdot"></div><div class="tsm" style="line-height:1.55;"><span class="ta fw7">Vertical-Specific Logic Baked In.</span> <span class="t2c-text">Insurance fraud patterns, NBFC regulatory mappings, and fintech onboarding flows pre-configured — competitors require 4–8 weeks of custom setup.</span></div></div>
+        <div class="wedge-item"><div class="wdot"></div><div class="tsm" style="line-height:1.55;"><span class="ta fw7">Integration-Lite Architecture.</span> <span class="t2c-text">REST API + webhook model designed for &lt;2-week deployment vs. legacy players (AuthBridge, Perfios) at 4–8 weeks.</span></div></div>
+        <div class="wedge-item"><div class="wdot"></div><div class="tsm" style="line-height:1.55;"><span class="ta fw7">IRDAI + RBI Compliance-Ready.</span> <span class="t2c-text">Pre-built data localization, consent management, and audit trail modules meet BIMA SUGAM and Account Aggregator requirements out of the box — no additional legal configuration needed.</span></div></div>
+        <div class="wedge-item"><div class="wdot"></div><div class="tsm" style="line-height:1.55;"><span class="ta fw7">Early-Stage Agility.</span> <span class="t2c-text">Funded incumbents optimize for breadth. AxiTrust can go deep on insurance vertical first, establish reference customers, then expand — a wedge strategy unavailable to large players.</span></div></div>
+      </div>
+    </div>
+
+    <div class="card mt6" style="padding:0;overflow:hidden;">
+      <div style="padding:18px 20px 13px;font-size:13px;font-weight:600;border-bottom:1px solid var(--border);">Feature Comparison Matrix</div>
+      <div class="tw">
+        <table class="ctable">
+          <thead><tr>
+            <th style="text-align:left;width:155px;">Company</th>
+            <th>KYC APIs</th><th>Fraud Scoring</th><th>Doc Auth</th>
+            <th>Insurance Vertical</th><th>NBFC Vertical</th><th>Compliance Module</th><th>Funding (Est.)</th>
+          </tr></thead>
+          <tbody>
+            <tr class="hlrow">
+              <td style="text-align:left;font-weight:700;">AxiTrust</td>
+              <td><span class="check">✓</span></td><td><span class="check">✓</span></td><td><span class="check">✓</span></td>
+              <td><span class="check">✓</span></td><td><span class="check">✓</span></td><td><span class="check">✓</span></td>
+              <td class="mono tsm ta">Early-stage</td>
+            </tr>
+            <tr>
+              <td style="text-align:left;font-weight:600;color:var(--t);">Signzy</td>
+              <td><span class="check">✓</span></td><td><span class="partial">~</span></td><td><span class="check">✓</span></td>
+              <td><span class="partial">~</span></td><td><span class="check">✓</span></td><td><span class="partial">~</span></td>
+              <td class="mono tsm t2c-text">$26M</td>
+            </tr>
+            <tr>
+              <td style="text-align:left;font-weight:600;color:var(--t);">Bureau.id</td>
+              <td><span class="partial">~</span></td><td><span class="check">✓</span></td><td><span class="partial">~</span></td>
+              <td><span class="cross">—</span></td><td><span class="check">✓</span></td><td><span class="partial">~</span></td>
+              <td class="mono tsm t2c-text">$30M</td>
+            </tr>
+            <tr>
+              <td style="text-align:left;font-weight:600;color:var(--t);">IDfy</td>
+              <td><span class="check">✓</span></td><td><span class="partial">~</span></td><td><span class="check">✓</span></td>
+              <td><span class="partial">~</span></td><td><span class="partial">~</span></td><td><span class="partial">~</span></td>
+              <td class="mono tsm t2c-text">$27M</td>
+            </tr>
+            <tr>
+              <td style="text-align:left;font-weight:600;color:var(--t);">Perfios</td>
+              <td><span class="partial">~</span></td><td><span class="check">✓</span></td><td><span class="partial">~</span></td>
+              <td><span class="cross">—</span></td><td><span class="check">✓</span></td><td><span class="check">✓</span></td>
+              <td class="mono tsm t2c-text">$300M+</td>
+            </tr>
+            <tr>
+              <td style="text-align:left;font-weight:600;color:var(--t);">Surepass</td>
+              <td><span class="check">✓</span></td><td><span class="cross">—</span></td><td><span class="partial">~</span></td>
+              <td><span class="cross">—</span></td><td><span class="partial">~</span></td><td><span class="cross">—</span></td>
+              <td class="mono tsm t2c-text">Bootstrapped</td>
+            </tr>
+            <tr>
+              <td style="text-align:left;font-weight:600;color:var(--t);">AuthBridge</td>
+              <td><span class="check">✓</span></td><td><span class="partial">~</span></td><td><span class="check">✓</span></td>
+              <td><span class="partial">~</span></td><td><span class="partial">~</span></td><td><span class="partial">~</span></td>
+              <td class="mono tsm t2c-text">$18M</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div style="padding:11px 20px;border-top:1px solid var(--border);display:flex;gap:20px;">
+        <span class="tsm t2c-text"><span class="check">✓</span> Full</span>
+        <span class="tsm t2c-text"><span class="partial">~</span> Partial</span>
+        <span class="tsm t2c-text"><span class="cross">—</span> Not available</span>
+      </div>
+    </div>
+  </div>
+
+  <div id="tab-playbook" class="tc">
+    <div class="sh"><h2>GTM Playbook — AxiTrust</h2><p>Four-channel GTM motion combining direct enterprise sales, ecosystem partnerships, developer-led adoption, and SI alliances.</p></div>
+
+    <div class="ch-grid">
+      <div class="chc">
+        <div class="ch-icon" style="background:var(--adim);">🎯</div>
+        <div class="ch-title">Direct Enterprise Sales</div>
+        <div class="ch-desc">BD-led outreach to Tier-1 insurers, large NBFCs, and fintech unicorns. 3-touch cadence via LinkedIn → tailored 1-pager → ROI model demo. MEDDIC qualification framework at discovery stage.</div>
+        <div class="ch-kpi">Target: 15–20 logos in Y1 · ACV ₹20–50L · Cycle 60–90 days</div>
+      </div>
+      <div class="chc">
+        <div class="ch-icon" style="background:rgba(245,200,66,.1);">🤝</div>
+        <div class="ch-title">InsurTech Ecosystem Partnerships</div>
+        <div class="ch-desc">Embed AxiTrust into InsurTech distribution platforms (Coverfox, Turtlemint, InsuranceDekho). Each platform partner unlocks 10–30 embedded enterprise customers through their existing insurer relationships.</div>
+        <div class="ch-kpi">3–5 platform partners → 30–90 embedded insurer accounts</div>
+      </div>
+      <div class="chc">
+        <div class="ch-icon" style="background:var(--odim);">⚡</div>
+        <div class="ch-title">Developer-Led / API-First</div>
+        <div class="ch-desc">Self-serve API sandbox with free tier (1,000 calls/month). Fintech engineering teams discover via RapidAPI listing and developer docs. Land-and-expand: dev adoption pulls in compliance and product buyers.</div>
+        <div class="ch-kpi">Free tier → upsell within 30–60 days · CAC near zero</div>
+      </div>
+      <div class="chc">
+        <div class="ch-icon" style="background:rgba(107,126,160,.13);">🔗</div>
+        <div class="ch-title">System Integrator Alliances</div>
+        <div class="ch-desc">Partner with Infosys BPM, Mphasis, and Majesco (insurance core systems vendor) to embed AxiTrust in their BFSI implementation packages. SI brings the enterprise deal; AxiTrust provides the trust layer.</div>
+        <div class="ch-kpi">2–3 SI partners → access to 50+ enterprise accounts</div>
+      </div>
+    </div>
+
+    <div class="div"></div>
+    <div class="sh"><h2>3-Touch Outreach Cadence</h2><p>Structured sequence for Tier 1 and Tier 2 prospects. Each touch personalized to the prospect's recent digital initiatives or regulatory filings.</p></div>
+
+    <div class="card">
+      <div class="cad-track">
+        <div class="cad-step on">
+          <div class="cad-dot">D0</div>
+          <div class="cad-day">Day 0</div>
+          <div class="cad-title">LinkedIn Connect</div>
+          <div class="cad-desc">Personalized note referencing insurer's recent digital initiative or IRDAI filing</div>
+        </div>
+        <div class="cad-step on">
+          <div class="cad-dot">D5</div>
+          <div class="cad-day">Day 5</div>
+          <div class="cad-title">Email + 1-Pager</div>
+          <div class="cad-desc">Segment-specific value prop PDF + custom ROI model (inputs: monthly volume, fraud rate)</div>
+        </div>
+        <div class="cad-step on">
+          <div class="cad-dot">D12</div>
+          <div class="cad-day">Day 12</div>
+          <div class="cad-title">Demo Request</div>
+          <div class="cad-desc">Case study + specific question referencing their tech stack or announced pain point</div>
+        </div>
+        <div class="cad-step">
+          <div class="cad-dot">D20</div>
+          <div class="cad-day">Day 20</div>
+          <div class="cad-title">Discovery Call</div>
+          <div class="cad-desc">MEDDIC qualification: Metrics, Economic Buyer, Decision Criteria, Champion</div>
+        </div>
+        <div class="cad-step">
+          <div class="cad-dot">D35</div>
+          <div class="cad-day">Day 35</div>
+          <div class="cad-title">Proposal</div>
+          <div class="cad-desc">Custom commercial proposal: pricing, integration SLA, onboarding timeline</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="div"></div>
+    <div class="sh"><h2>Value Proposition Library — By Segment</h2><p>Buyer-specific value props engineered around primary pain, regulatory pressure, and measurable ROI metric.</p></div>
+
+    <div class="vp-grid">
+      <div class="vpc">
+        <div class="vps">General Insurer</div>
+        <div class="vph">Cut FNOL fraud leakage with real-time document authentication at first notice of loss</div>
+        <div class="vpm"><span>↓ 40–60%</span> reduction in fraudulent claim payouts<br><span>↓ &lt;2 weeks</span> REST API integration time<br><span>↑ 99.2%</span> document authentication accuracy</div>
+      </div>
+      <div class="vpc">
+        <div class="vps">Standalone Health Insurer</div>
+        <div class="vph">Eliminate ghost policyholder risk at onboarding with biometric-matched identity verification</div>
+        <div class="vpm"><span>↓ 35%</span> synthetic identity fraud at issuance<br><span>IRDAI BIMA SUGAM</span> compliant out-of-the-box<br><span>↓ 70%</span> manual review queue reduction</div>
+      </div>
+      <div class="vpc">
+        <div class="vps">Digital NBFC / Lending</div>
+        <div class="vph">Drop KYC TAT from 48 hours to 4 minutes — onboard 10x more borrowers with the same compliance team</div>
+        <div class="vpm"><span>↓ 95%</span> KYC turnaround time<br><span>↑ 3x</span> monthly loan disbursement capacity<br><span>↓ 60%</span> cost per onboarded customer</div>
+      </div>
+      <div class="vpc">
+        <div class="vps">Fintech / Payments</div>
+        <div class="vph">One REST API. Sub-500ms PAN + Aadhaar + Bank verification with real-time fraud signal overlay</div>
+        <div class="vpm"><span>&lt;500ms</span> verification response time<br><span>Zero</span> custom configuration required<br><span>↑ 99.9%</span> uptime SLA · sandbox-to-prod in 1 day</div>
+      </div>
+    </div>
+  </div>
+
+  <div id="tab-pipe" class="tc">
+    <div class="sh"><h2>Pipeline Simulator — ARR Projection Engine</h2><p>Model AxiTrust's sales pipeline by adjusting outreach volume, conversion rates, and deal size. Outputs: 12-month ARR projection and active pipeline value.</p></div>
+
+    <div class="g2" style="align-items:start;">
+      <div class="card">
+        <div style="font-size:13px;font-weight:600;margin-bottom:18px;">Input Parameters</div>
+
+        <div class="sg">
+          <div class="sl-row"><span class="sl-name">Monthly Outreach Volume</span><span class="sl-val" id="v-out">60</span></div>
+          <input type="range" min="20" max="200" value="60" id="s-out" oninput="calcPipe()">
+        </div>
+        <div class="sg">
+          <div class="sl-row"><span class="sl-name">Outreach → Discovery Call (%)</span><span class="sl-val" id="v-c1">12%</span></div>
+          <input type="range" min="5" max="25" value="12" id="s-c1" oninput="calcPipe()">
+        </div>
+        <div class="sg">
+          <div class="sl-row"><span class="sl-name">Discovery → Proposal (%)</span><span class="sl-val" id="v-c2">35%</span></div>
+          <input type="range" min="15" max="60" value="35" id="s-c2" oninput="calcPipe()">
+        </div>
+        <div class="sg">
+          <div class="sl-row"><span class="sl-name">Proposal → Close (%)</span><span class="sl-val" id="v-c3">20%</span></div>
+          <input type="range" min="5" max="40" value="20" id="s-c3" oninput="calcPipe()">
+        </div>
+        <div class="sg">
+          <div class="sl-row"><span class="sl-name">Average ACV (₹ Lakh / year)</span><span class="sl-val" id="v-acv">₹20L</span></div>
+          <input type="range" min="5" max="60" value="20" id="s-acv" oninput="calcPipe()">
+        </div>
+        <div class="sg">
+          <div class="sl-row"><span class="sl-name">Avg. Sales Cycle (days)</span><span class="sl-val" id="v-cyc">75</span></div>
+          <input type="range" min="20" max="180" value="75" id="s-cyc" oninput="calcPipe()">
+        </div>
+
+        <div class="out-grid">
+          <div class="ostat"><span class="ov" id="o-calls">7.2</span><span class="ol">Discovery calls per month</span></div>
+          <div class="ostat"><span class="ov" id="o-close">0.50</span><span class="ol">Deals closed per month (avg)</span></div>
+        </div>
+      </div>
+
+      <div>
+        <div class="card mb4">
+          <div style="font-size:13px;font-weight:600;margin-bottom:14px;">Funnel — Monthly Volume</div>
+          <div style="position:relative;height:240px;"><canvas id="funnelC"></canvas></div>
+        </div>
+        <div class="card card-a">
+          <div class="mono tsm" style="color:var(--t3);letter-spacing:.8px;margin-bottom:7px;">PROJECTED 12-MONTH ARR</div>
+          <div style="font-family:var(--fm);font-size:42px;font-weight:700;color:var(--accent);letter-spacing:-2px;line-height:1;" id="o-arr">₹1.20 Cr</div>
+          <div class="tsm t2c-text mt4">Adjust sliders to model best-case, base-case, and conservative scenarios.</div>
+          <div class="div" style="margin:14px 0;"></div>
+          <div class="g22">
+            <div><div class="mono tsm" style="color:var(--t3);margin-bottom:3px;">ACTIVE PIPELINE</div><div style="font-family:var(--fm);font-size:20px;color:var(--yellow);font-weight:700;" id="o-pipe">₹2.80 Cr</div></div>
+            <div><div class="mono tsm" style="color:var(--t3);margin-bottom:3px;">DEALS CLOSED (12M)</div><div style="font-family:var(--fm);font-size:20px;color:var(--t);font-weight:700;" id="o-deals">6</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div><footer>
+  <div class="wrap">
+    <div class="fi">
+      <div class="ft">AxiTrust GTM Intelligence System · Pre-Work · Project 1: GTM Strategy & Execution</div>
+      <div class="ft">Built by <span>Divyanshu</span> · BITS Pilani Dual Degree · <span>2022B4A40816P</span></div>
+    </div>
+  </div>
+</footer>
+
+<script>
+// ===== DATA =====
+
+const icp = [
+  { name:'InsurTech Distributor', sub:'COVERFOX · TURTLEMINT · DITTO · INSURANCEDEKHO',
+    scores:{'Revenue Potential':7,'Sales Velocity':9,'Digital Readiness':10,'Regulatory Tailwind':8,'Win Rate':9},
+    comp:8.6, acv:'₹10–25L/yr', cycle:'20–40 days', champion:'CTO / Head of Engineering',
+    pain:'Drop-off at policy issuance; KYC friction in embedded onboarding flows' },
+  { name:'Standalone Health Insurer', sub:'20+ COMPANIES · HIGH GROWTH SEGMENT',
+    scores:{'Revenue Potential':8,'Sales Velocity':6,'Digital Readiness':8,'Regulatory Tailwind':9,'Win Rate':9},
+    comp:8.0, acv:'₹15–35L/yr', cycle:'45–75 days', champion:'Head of Digital / CTO',
+    pain:'Ghost policyholders at onboarding; claim fraud; high manual verification cost' },
+  { name:'Fintech / Payments', sub:'API-FIRST · HIGH VOLUME · SHORT CYCLE',
+    scores:{'Revenue Potential':6,'Sales Velocity':10,'Digital Readiness':10,'Regulatory Tailwind':7,'Win Rate':8},
+    comp:8.2, acv:'₹5–20L/yr', cycle:'14–30 days', champion:'Head of Engineering / CTO',
+    pain:'Verification latency; API reliability; need multi-check bundling in one call' },
+  { name:'Digital NBFC', sub:'RBI-REGULATED · LENDING FINTECHS',
+    scores:{'Revenue Potential':8,'Sales Velocity':7,'Digital Readiness':8,'Regulatory Tailwind':8,'Win Rate':7},
+    comp:7.6, acv:'₹15–40L/yr', cycle:'30–60 days', champion:'VP Risk / Head of Digital Operations',
+    pain:'KYC TAT delays; synthetic identity fraud; rising RBI compliance cost' },
+  { name:'General Insurer', sub:'IRDAI-REGULATED · 40+ COMPANIES',
+    scores:{'Revenue Potential':9,'Sales Velocity':5,'Digital Readiness':7,'Regulatory Tailwind':10,'Win Rate':8},
+    comp:7.8, acv:'₹20–50L/yr', cycle:'60–90 days', champion:'Chief Digital Officer / VP Compliance',
+    pain:'FNOL fraud leakage; agent onboarding KYC; BIMA SUGAM compliance deadline' },
+  { name:'Life Insurer', sub:'23 COMPANIES · LARGE ENTERPRISE',
+    scores:{'Revenue Potential':10,'Sales Velocity':3,'Digital Readiness':5,'Regulatory Tailwind':9,'Win Rate':5},
+    comp:6.4, acv:'₹40–100L/yr', cycle:'120–180 days', champion:'CIO / VP IT / Head of Agency Operations',
+    pain:'Agent verification at onboarding; policy servicing KYC; ULIP digital flows' }
+];
+
+const leads = [
+  {co:'Acko Insurance',seg:'Insurance',tier:'T1',icp:9.2,dm:9.5,acv:'₹25–40L',dm_t:'CTO / Head of Product',ep:'API sandbox trial → engineer team pull'},
+  {co:'Go Digit Insurance',seg:'Insurance',tier:'T1',icp:9.0,dm:9.0,acv:'₹25–45L',dm_t:'Chief Digital Officer',ep:'BIMA SUGAM compliance gap angle'},
+  {co:'Niva Bupa Health',seg:'Insurance',tier:'T1',icp:8.8,dm:8.5,acv:'₹20–35L',dm_t:'Head of Digital',ep:'Claims fraud reduction ROI model'},
+  {co:'ICICI Lombard',seg:'Insurance',tier:'T1',icp:8.5,dm:8.0,acv:'₹35–60L',dm_t:'VP Compliance & Risk',ep:'FNOL document authentication pilot'},
+  {co:'Bajaj Allianz General',seg:'Insurance',tier:'T1',icp:8.2,dm:7.5,acv:'₹35–55L',dm_t:'Chief Digital Officer',ep:'BIMA SUGAM readiness assessment'},
+  {co:'Turtlemint',seg:'InsurTech',tier:'T1',icp:9.1,dm:9.5,acv:'₹12–22L',dm_t:'Head of Engineering',ep:'Embedded KYC for agent onboarding API'},
+  {co:'InsuranceDekho',seg:'InsurTech',tier:'T1',icp:8.9,dm:9.2,acv:'₹10–20L',dm_t:'CTO',ep:'Policy issuance drop-off reduction'},
+  {co:'Coverfox',seg:'InsurTech',tier:'T1',icp:8.7,dm:9.0,acv:'₹10–18L',dm_t:'Head of Technology',ep:'1-week sandbox POC → sign-off'},
+  {co:'Ditto Insurance',seg:'InsurTech',tier:'T1',icp:8.4,dm:9.3,acv:'₹8–15L',dm_t:'CTO / Founder',ep:'Lightweight API for advice-led issuance'},
+  {co:'KreditBee',seg:'NBFC',tier:'T1',icp:8.6,dm:9.0,acv:'₹18–35L',dm_t:'VP Risk & Compliance',ep:'KYC TAT reduction case study'},
+  {co:'Fibe (EarlySalary)',seg:'NBFC',tier:'T1',icp:8.4,dm:8.8,acv:'₹15–28L',dm_t:'Head of Digital Operations',ep:'Onboarding fraud reduction proof-of-value'},
+  {co:'Slice',seg:'NBFC',tier:'T1',icp:8.2,dm:8.7,acv:'₹15–30L',dm_t:'Head of Engineering',ep:'Bundled verification API pitch'},
+  {co:'Razorpay (Capital)',seg:'Fintech',tier:'T1',icp:8.5,dm:9.5,acv:'₹20–40L',dm_t:'Head of Risk Infra',ep:'Sub-500ms KYC API benchmark test'},
+  {co:'Cashfree Payments',seg:'Fintech',tier:'T1',icp:8.0,dm:9.2,acv:'₹12–25L',dm_t:'CTO / VP Engineering',ep:'Bank verification + fraud signal bundle'},
+  {co:'BharatPe',seg:'Fintech',tier:'T1',icp:7.8,dm:8.5,acv:'₹15–30L',dm_t:'VP Risk',ep:'Merchant KYC at onboarding scale'},
+  {co:'Tata AIG',seg:'Insurance',tier:'T2',icp:7.8,dm:7.0,acv:'₹30–50L',dm_t:'Head of Technology',ep:'Digital claims verification pilot'},
+  {co:'Star Health Insurance',seg:'Insurance',tier:'T2',icp:7.6,dm:6.5,acv:'₹30–55L',dm_t:'CTO',ep:'Pre-auth fraud scoring for cashless claims'},
+  {co:'HDFC Ergo',seg:'Insurance',tier:'T2',icp:7.5,dm:7.2,acv:'₹40–65L',dm_t:'VP IT & Digital',ep:'Motor FNOL document authentication pilot'},
+  {co:'Care Health Insurance',seg:'Insurance',tier:'T2',icp:7.3,dm:7.0,acv:'₹20–35L',dm_t:'Head of Digital',ep:'Cashless claim fraud score integration'},
+  {co:'PolicyBazaar',seg:'InsurTech',tier:'T2',icp:7.5,dm:9.5,acv:'₹30–60L',dm_t:'CTO / VP Engineering',ep:'Large-scale embedded KYC at quote→issuance'},
+  {co:'Lendingkart',seg:'NBFC',tier:'T2',icp:7.5,dm:7.8,acv:'₹12–22L',dm_t:'Head of Technology',ep:'SME borrower KYC at scale'},
+  {co:'Navi Finance',seg:'NBFC',tier:'T2',icp:7.4,dm:8.0,acv:'₹15–28L',dm_t:'Head of Technology',ep:'API-first KYC modernisation pitch'},
+  {co:'Aye Finance',seg:'NBFC',tier:'T2',icp:7.2,dm:7.0,acv:'₹10–18L',dm_t:'VP Operations',ep:'MSME onboarding fraud reduction'},
+  {co:'MoneyTap',seg:'NBFC',tier:'T2',icp:7.0,dm:7.5,acv:'₹8–15L',dm_t:'Head of Product',ep:'Credit line activation KYC flow'},
+  {co:'Home Credit India',seg:'NBFC',tier:'T2',icp:6.8,dm:6.5,acv:'₹15–25L',dm_t:'Chief Risk Officer',ep:'Consumer durable lending KYC modernisation'},
+  {co:'Juspay',seg:'Fintech',tier:'T2',icp:7.2,dm:9.0,acv:'₹10–20L',dm_t:'Head of Engineering',ep:'Payments identity verification layer'},
+  {co:'Fi Money',seg:'Fintech',tier:'T2',icp:7.0,dm:8.8,acv:'₹8–16L',dm_t:'Head of Compliance Tech',ep:'Neobank KYC + fraud signal bundle'},
+  {co:'Jupiter Money',seg:'Fintech',tier:'T2',icp:7.0,dm:8.8,acv:'₹8–15L',dm_t:'CTO',ep:'Bank account verification bundle'},
+  {co:'New India Assurance',seg:'Insurance',tier:'T3',icp:6.0,dm:4.0,acv:'₹50–90L',dm_t:'GM IT',ep:'Long-cycle PSU digital initiative approach'},
+  {co:'SBI General Insurance',seg:'Insurance',tier:'T3',icp:5.8,dm:4.5,acv:'₹45–80L',dm_t:'CTO',ep:'Government digital mandate compliance'},
+  {co:'SBI Life Insurance',seg:'Insurance',tier:'T3',icp:5.5,dm:4.5,acv:'₹60–100L',dm_t:'CIO',ep:'PSU life digital transformation mandate'},
+  {co:'Muthoot Finance',seg:'NBFC',tier:'T3',icp:5.5,dm:4.2,acv:'₹20–40L',dm_t:'VP Technology',ep:'Gold loan KYC modernisation'},
+  {co:'Shriram Finance',seg:'NBFC',tier:'T3',icp:5.8,dm:4.8,acv:'₹25–45L',dm_t:'Head of Digital',ep:'Vehicle finance borrower KYC upgrade'},
+  {co:'Cholamandalam General',seg:'Insurance',tier:'T3',icp:6.2,dm:5.5,acv:'₹20–40L',dm_t:'Head of IT',ep:'Motor insurance digital claims verification'},
+  {co:'Edelweiss Tokio Life',seg:'Insurance',tier:'T3',icp:6.0,dm:5.8,acv:'₹25–45L',dm_t:'CTO',ep:'ULIP agent onboarding verification'},
+];
+
+let activeSeg = 'all', activeTier = 'all';
+
+// ===== TAB SWITCH =====
+function switchTab(name, btn) {
+  document.querySelectorAll('.tc').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.tb').forEach(b => b.classList.remove('active'));
+  document.getElementById('tab-'+name).classList.add('active');
+  btn.classList.add('active');
+  if(name==='market') initMarket();
+  if(name==='icp') initICP();
+  if(name==='leads') renderLeads();
+  if(name==='comp') initComp();
+  if(name==='pipe') initPipe();
+}
+
+// ===== MARKET =====
+let mInit=false;
+function initMarket(){
+  if(mInit)return; mInit=true;
+  const cfg = (type,data,opts) => ({type,data,options:{responsive:true,maintainAspectRatio:false,...opts}});
+  const tt = {backgroundColor:'#0c1425',borderColor:'#1e3250',borderWidth:1,titleColor:'#dce8f5',bodyColor:'#7d96b4',titleFont:{family:'IBM Plex Mono'},bodyFont:{family:'IBM Plex Mono'}};
+  const yticks = {color:'#7d96b4',font:{family:'IBM Plex Mono',size:11}};
+  const ygrid = {color:'rgba(28,46,76,0.5)'};
+  const leg = (pos) => ({position:pos,labels:{color:'#7d96b4',font:{family:'IBM Plex Mono',size:11},padding:14,boxWidth:12}});
+
+  new Chart(document.getElementById('tamChart').getContext('2d'), cfg('doughnut',
+    {labels:['TAM (Total Market)','SAM (BFSI)','SOM (Realizable Y1–Y2)'],
+     datasets:[{data:[4800,1440,120],backgroundColor:['rgba(0,224,184,0.12)','rgba(245,200,66,0.2)','rgba(0,224,184,0.55)'],borderColor:['#00e0b8','#f5c842','#00e0b8'],borderWidth:2,hoverOffset:6}]},
+    {cutout:'65%',plugins:{legend:leg('bottom'),tooltip:{...tt,callbacks:{label:c=>' ₹'+c.raw+'Cr'}}}}
+  ));
+
+  new Chart(document.getElementById('vertChart').getContext('2d'), cfg('bar',
+    {labels:['Insurance','NBFC / Lending','Fintech / Pay','HR / Others'],
+     datasets:[{label:'SAM',data:[432,504,360,144],backgroundColor:['rgba(0,224,184,.7)','rgba(0,224,184,.5)','rgba(0,224,184,.35)','rgba(0,224,184,.2)'],borderColor:'#00e0b8',borderWidth:1,borderRadius:4}]},
+    {indexAxis:'y',plugins:{legend:{display:false},tooltip:{...tt,callbacks:{label:c=>' ₹'+c.raw+'Cr'}}},scales:{x:{grid:ygrid,ticks:{...yticks,callback:v=>'₹'+v+'Cr'}},y:{grid:{display:false},ticks:yticks}}}
+  ));
+}
+
+// ===== ICP =====
+let icpInit=false;
+function initICP(){
+  renderICPCards();
+  if(icpInit)return; icpInit=true;
+  const tt={backgroundColor:'#0c1425',borderColor:'#1e3250',borderWidth:1,titleColor:'#dce8f5',bodyColor:'#7d96b4',titleFont:{family:'IBM Plex Mono'},bodyFont:{family:'IBM Plex Mono'}};
+  const yticks={color:'#7d96b4',font:{family:'IBM Plex Mono',size:11}};
+  const sorted=[...icp].sort((a,b)=>b.comp-a.comp);
+  const colorMap=v=>v>=8.2?'rgba(0,224,184,0.65)':v>=7.5?'rgba(245,200,66,0.55)':'rgba(107,126,160,0.45)';
+  const borderMap=v=>v>=8.2?'#00e0b8':v>=7.5?'#f5c842':'#6b7ea0';
+  const shortName=n=>n.replace(' Insurance','').replace(' Insurer','');
+
+  new Chart(document.getElementById('icpBar').getContext('2d'),{
+    type:'bar',
+    data:{labels:sorted.map(d=>shortName(d.name)),datasets:[{data:sorted.map(d=>d.comp),backgroundColor:sorted.map(d=>colorMap(d.comp)),borderColor:sorted.map(d=>borderMap(d.comp)),borderWidth:1,borderRadius:4}]},
+    options:{responsive:true,maintainAspectRatio:false,indexAxis:'y',plugins:{legend:{display:false},tooltip:{...tt,callbacks:{label:c=>' Score: '+c.raw+'/10'}}},scales:{x:{min:5,max:10,grid:{color:'rgba(28,46,76,.5)'},ticks:yticks},y:{grid:{display:false},ticks:yticks}}}
+  });
+
+  const dims=Object.keys(icp[0].scores);
+  const top3=[...icp].sort((a,b)=>b.comp-a.comp).slice(0,3);
+  const rColors=['rgba(0,224,184,','rgba(245,200,66,','rgba(255,92,54,'];
+  new Chart(document.getElementById('icpRadar').getContext('2d'),{
+    type:'radar',
+    data:{labels:dims,datasets:top3.map((d,i)=>({label:shortName(d.name),data:dims.map(k=>d.scores[k]),backgroundColor:rColors[i]+'0.08)',borderColor:rColors[i]+'0.8)',pointBackgroundColor:rColors[i]+'1)',borderWidth:2,pointRadius:3}))},
+    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'bottom',labels:{color:'#7d96b4',font:{family:'IBM Plex Mono',size:10},padding:10,boxWidth:10}},tooltip:{...tt}},scales:{r:{min:0,max:10,angleLines:{color:'rgba(28,46,76,.6)'},grid:{color:'rgba(28,46,76,.6)'},pointLabels:{color:'#7d96b4',font:{family:'IBM Plex Mono',size:9}},ticks:{display:false}}}}
+  });
+}
+
+function renderICPCards(){
+  const g=document.getElementById('icpGrid');
+  g.innerHTML=icp.map((d,i)=>`
+    <div class="icp-card${i===0?' sel':''}" onclick="pickICP(${i})">
+      <div class="icp-name">${d.name}</div>
+      <div class="icp-sub">${d.sub}</div>
+      ${Object.entries(d.scores).map(([k,v])=>`
+        <div class="isr"><span class="isl">${k}</span>
+        <div class="ist"><div class="istf fa" style="width:${v*10}%"></div></div></div>
+      `).join('')}
+      <div class="icp-comp"><span class="icl">COMPOSITE SCORE</span><span class="ics">${d.comp.toFixed(1)}</span></div>
+    </div>`).join('');
+  pickICP(0);
+}
+
+function pickICP(i){
+  document.querySelectorAll('.icp-card').forEach((c,j)=>c.classList.toggle('sel',i===j));
+  const d=icp[i];
+  const el=document.getElementById('icpDetail');
+  el.style.display='block';
+  document.getElementById('icpDC').innerHTML=`
+    <div class="flex jb aic mb4">
+      <div><div style="font-size:16px;font-weight:700;">${d.name}</div><div class="mono tsm" style="color:var(--t3);margin-top:3px;">${d.sub}</div></div>
+      <div class="mono" style="font-size:32px;color:var(--accent);font-weight:700;">${d.comp.toFixed(1)}</div>
+    </div>
+    <div class="g4">
+      <div><div class="mono tsm" style="color:var(--t3);margin-bottom:3px;">EST. ACV</div><div style="font-weight:700;font-size:14px;">${d.acv}</div></div>
+      <div><div class="mono tsm" style="color:var(--t3);margin-bottom:3px;">SALES CYCLE</div><div style="font-weight:700;font-size:14px;">${d.cycle}</div></div>
+      <div><div class="mono tsm" style="color:var(--t3);margin-bottom:3px;">CHAMPION</div><div style="font-size:12px;color:var(--t2);">${d.champion}</div></div>
+      <div><div class="mono tsm" style="color:var(--t3);margin-bottom:3px;">KEY PAIN</div><div style="font-size:12px;color:var(--t2);line-height:1.4;">${d.pain}</div></div>
+    </div>`;
+}
+
+// ===== LEADS =====
+function renderLeads(){
+  const rows=leads.filter(d=>(activeSeg==='all'||d.seg===activeSeg)&&(activeTier==='all'||d.tier===activeTier));
+  const tc=d=>d.tier==='T1'?'t1':d.tier==='T2'?'t2c':'t3';
+  document.getElementById('leadsBody').innerHTML=rows.map(d=>`
+    <tr>
+      <td><span class="cn">${d.co}</span></td>
+      <td><span class="tsm t2c-text">${d.seg}</span></td>
+      <td><span class="tbadge ${tc(d)}">${d.tier}</span></td>
+      <td><div class="sb-wrap"><div class="sb"><div class="sf" style="width:${d.icp*10}%"></div></div><span class="sn">${d.icp}</span></div></td>
+      <td><div class="sb-wrap"><div class="sb"><div class="sf" style="width:${d.dm*10}%;background:var(--yellow)"></div></div><span class="sn" style="color:var(--yellow)">${d.dm}</span></div></td>
+      <td><span class="mono tsm">${d.acv}</span></td>
+      <td><span class="tsm t2c-text">${d.dm_t}</span></td>
+      <td><span style="font-size:11px;color:var(--t2);">${d.ep}</span></td>
+    </tr>`).join('');
+  document.getElementById('visCount').textContent=rows.length+' prospects shown';
+}
+
+function fSeg(btn){
+  activeSeg=btn.dataset.seg;
+  document.querySelectorAll('.seg-btn').forEach(b=>b.classList.toggle('active',b===btn));
+  renderLeads();
+}
+function fTier(btn){
+  activeTier=btn.dataset.tier;
+  document.querySelectorAll('.tier-btn').forEach(b=>b.classList.toggle('active',b===btn));
+  renderLeads();
+}
+
+// ===== COMPETITIVE =====
+let cInit=false;
+function initComp(){
+  if(cInit)return; cInit=true;
+  const tt={backgroundColor:'#0c1425',borderColor:'#1e3250',borderWidth:1,titleColor:'#dce8f5',bodyColor:'#7d96b4',titleFont:{family:'IBM Plex Mono'},bodyFont:{family:'IBM Plex Mono'}};
+  const comps=[
+    {name:'Signzy',    x:7.5,y:5.5,r:12,c:'rgba(255,92,54,0.65)'},
+    {name:'Bureau.id', x:6.0,y:4.0,r:11,c:'rgba(255,92,54,0.5)'},
+    {name:'IDfy',      x:7.0,y:5.0,r:11,c:'rgba(245,200,66,0.6)'},
+    {name:'Perfios',   x:5.5,y:7.0,r:19,c:'rgba(245,200,66,0.5)'},
+    {name:'Surepass',  x:7.0,y:2.5,r:6, c:'rgba(107,126,160,0.6)'},
+    {name:'AuthBridge',x:5.0,y:4.5,r:9, c:'rgba(107,126,160,0.5)'},
+    {name:'AxiTrust',  x:8.5,y:8.0,r:8, c:'rgba(0,224,184,0.75)'},
+  ];
+  new Chart(document.getElementById('compBubble').getContext('2d'),{
+    type:'bubble',
+    data:{datasets:comps.map(c=>({label:c.name,data:[{x:c.x,y:c.y,r:c.r}],backgroundColor:c.c,borderColor:c.c,borderWidth:1.5}))},
+    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'bottom',labels:{color:'#7d96b4',font:{family:'IBM Plex Mono',size:10},padding:8,boxWidth:10}},tooltip:{...tt,callbacks:{label:c=>` ${c.dataset.label}: API ${c.raw.x}/10 · Vertical ${c.raw.y}/10`}}},
+      scales:{x:{min:3,max:10,title:{display:true,text:'API Maturity →',color:'#7d96b4',font:{family:'IBM Plex Mono',size:11}},grid:{color:'rgba(28,46,76,.5)'},ticks:{color:'#7d96b4',font:{family:'IBM Plex Mono',size:11}}},y:{min:1,max:10,title:{display:true,text:'Vertical Depth →',color:'#7d96b4',font:{family:'IBM Plex Mono',size:11}},grid:{color:'rgba(28,46,76,.5)'},ticks:{color:'#7d96b4',font:{family:'IBM Plex Mono',size:11}}}}}
+  });
+}
+
+// ===== PIPELINE =====
+let pInit=false, funnelC;
+function initPipe(){
+  if(pInit)return; pInit=true;
+  const tt={backgroundColor:'#0c1425',borderColor:'#1e3250',borderWidth:1,titleColor:'#dce8f5',bodyColor:'#7d96b4',titleFont:{family:'IBM Plex Mono'},bodyFont:{family:'IBM Plex Mono'}};
+  funnelC=new Chart(document.getElementById('funnelC').getContext('2d'),{
+    type:'bar',
+    data:{labels:['Outreach','Discovery','Proposal','Close'],datasets:[{data:[60,7,2.5,0.5],backgroundColor:['rgba(0,224,184,.18)','rgba(0,224,184,.35)','rgba(0,224,184,.55)','rgba(0,224,184,.8)'],borderColor:'#00e0b8',borderWidth:1,borderRadius:4}]},
+    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{...tt,callbacks:{label:c=>` ${c.raw.toFixed(2)}/month`}}},scales:{x:{grid:{display:false},ticks:{color:'#7d96b4',font:{family:'IBM Plex Mono',size:11}}},y:{grid:{color:'rgba(28,46,76,.5)'},ticks:{color:'#7d96b4',font:{family:'IBM Plex Mono',size:11},callback:v=>parseFloat(v.toFixed(1))}}}}
+  });
+  calcPipe();
+}
+
+function calcPipe(){
+  const out=+document.getElementById('s-out').value;
+  const c1=+document.getElementById('s-c1').value/100;
+  const c2=+document.getElementById('s-c2').value/100;
+  const c3=+document.getElementById('s-c3').value/100;
+  const acv=+document.getElementById('s-acv').value;
+  const cyc=+document.getElementById('s-cyc').value;
+
+  document.getElementById('v-out').textContent=out;
+  document.getElementById('v-c1').textContent=Math.round(c1*100)+'%';
+  document.getElementById('v-c2').textContent=Math.round(c2*100)+'%';
+  document.getElementById('v-c3').textContent=Math.round(c3*100)+'%';
+  document.getElementById('v-acv').textContent='₹'+acv+'L';
+  document.getElementById('v-cyc').textContent=cyc;
+
+  const calls=out*c1;
+  const props=calls*c2;
+  const closes=props*c3;
+  const deals12=closes*12;
+  const arr=deals12*acv;
+  const pipe=props*acv*(cyc/30)*0.65;
+
+  document.getElementById('o-calls').textContent=calls.toFixed(1);
+  document.getElementById('o-close').textContent=closes.toFixed(2);
+  document.getElementById('o-arr').textContent=arr>=100?'₹'+(arr/100).toFixed(2)+' Cr':'₹'+arr.toFixed(0)+'L';
+  document.getElementById('o-pipe').textContent=pipe>=100?'₹'+(pipe/100).toFixed(2)+' Cr':'₹'+pipe.toFixed(0)+'L';
+  document.getElementById('o-deals').textContent=Math.round(deals12);
+
+  if(funnelC){
+    funnelC.data.datasets[0].data=[out,calls,props,closes];
+    funnelC.update('none');
+  }
+}
+
+// ===== INIT =====
+window.addEventListener('DOMContentLoaded',()=>{
+  initMarket();
+  renderLeads();
+});
+</script>
+</body>
+</html>
